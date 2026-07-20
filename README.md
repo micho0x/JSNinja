@@ -52,7 +52,7 @@ You'll also need **Python 3.8+**. No third-party Python packages are required â€
 ## Installation
 
 ```bash
-git clone https://github.com/<your-username>/jsninja.git
+git clone https://github.com/micho0x/JSNinja.git
 cd jsninja
 chmod +x jsninja.py
 ```
