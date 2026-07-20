@@ -45,7 +45,7 @@ Before running JSNinja, make sure both underlying tools are installed and availa
 | Tool | Purpose | Install |
 |---|---|---|
 | [`jsluice`](https://github.com/BishopFox/jsluice) | Extracts URLs/endpoints straight out of JS source | `go install github.com/BishopFox/jsluice/cmd/jsluice@latest` |
-| [`xnLinkFinder`](https://github.com/xnl-h4ck3r/xnLinkFinder) | Crawls for endpoints, parameters, and target wordlists | `pip3 install xnLinkFinder` (or clone + `pip3 install -r requirements.txt`) |
+| [`xnLinkFinder`](https://github.com/xnl-h4ck3r/xnLinkFinder) | Crawls for endpoints, parameters, and target wordlists | `pip3 install xnLinkFinder` (or `pipx install git+https://github.com/xnl-h4ck3r/xnLinkFinder.git`)(or clone + `pip3 install -r requirements.txt`) |
 
 You'll also need **Python 3.8+**. No third-party Python packages are required — JSNinja only uses the standard library.
 
