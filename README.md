@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🥷 JSNinja
+# 🐱‍👤 JSNinja
 
 **One command. Two engines. One clean JSON file.**
 
