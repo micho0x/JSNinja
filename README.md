@@ -45,7 +45,7 @@ Before running JSNinja, make sure both underlying tools are installed and availa
 | Tool | Purpose | Install |
 |---|---|---|
 | [`jsluice`](https://github.com/BishopFox/jsluice) | Extracts URLs/endpoints straight out of JS source | `go install github.com/BishopFox/jsluice/cmd/jsluice@latest` |
-| [`xnLinkFinder`](https://github.com/xnl-h4ck3r/xnLinkFinder) | Crawls for endpoints, parameters, and target wordlists | `pip3 install xnLinkFinder` (or `pipx install git+https://github.com/xnl-h4ck3r/xnLinkFinder.git`)(or clone + `pip3 install -r requirements.txt`) |
+| [`xnLinkFinder`](https://github.com/xnl-h4ck3r/xnLinkFinder) | Crawls for endpoints, parameters, and target wordlists | `pip3 install xnLinkFinder` (or clone + `pip3 install -r requirements.txt`) |
 
 You'll also need **Python 3.8+**. No third-party Python packages are required — JSNinja only uses the standard library.
 
@@ -53,7 +53,7 @@ You'll also need **Python 3.8+**. No third-party Python packages are required �
 
 ```bash
 git clone https://github.com/micho0x/JSNinja.git
-cd jsninja
+cd JSNinja
 chmod +x jsninja.py
 ```
 
@@ -115,6 +115,52 @@ When it finishes, you'll find everything neatly packed into `jsninja.json`:
 | `--no-cleanup` | Keep the intermediate temp files instead of deleting them |
 | `--skip-jsluice` | Skip re-running jsluice (reuse an existing `jsluice_out.json`) |
 | `--skip-xnlinkfinder` | Skip re-running xnLinkFinder (reuse existing output files) |
+
+## Querying `jsninja.json` with `jq`
+
+Once you've got your merged file, [`jq`](https://jqlang.github.io/jq/) is the fastest way to slice and dice it. Here are the recipes you'll reach for most:
+
+**List every discovered endpoint**
+
+```bash
+jq -r '.endpoints[].url' jsninja.json
+```
+
+**Filter endpoints by HTTP method** — handy for quickly spotting `POST` requests (the usual suspects for account takeover, IDOR, and injection testing):
+
+```bash
+jq -r '.endpoints[] | select(.method == "POST") | .url' jsninja.json
+```
+
+> Swap `"POST"` for `"GET"`, `"PUT"`, `"DELETE"`, or any other method you want to isolate.
+
+**Filter endpoints by which tool found them** — useful if you want to sanity-check jsluice's parsing separately from xnLinkFinder's crawl:
+
+```bash
+jq -r '.endpoints[] | select(.discovered_by == "jsluice") | .url' jsninja.json
+```
+
+> Swap `"jsluice"` for `"xnLinkFinder"` to flip it the other way.
+
+**Pair each endpoint with where it was found** — great for tracing a suspicious endpoint back to the exact JS file it came from:
+
+```bash
+jq -r '.endpoints[] | "\(.url)  -->  \(.found_in)"' jsninja.json
+```
+
+**Export parameters to their own file** — ready to feed into a fuzzer like `ffuf` or `Arjun`:
+
+```bash
+jq -r '.parameters[]' jsninja.json > params.txt
+```
+
+**Export the wordlist to its own file** — ready for directory/content discovery with `ffuf`, `feroxbuster`, or `gobuster`:
+
+```bash
+jq -r '.wordlist[]' jsninja.json > words.txt
+```
+
+These are just starting points — `jq` supports full filtering, sorting, and chaining, so mix and match the fields above (`url`, `method`, `discovered_by`, `found_in`, `source_code`) to build whatever slice of the data you need.
 
 ## How the pieces fit together
 
