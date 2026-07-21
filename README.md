@@ -198,6 +198,6 @@ JSNinja is built for authorized security testing and bug bounty work only. Only 
 
 <div align="center">
 
-Built for hunters, by hunters. 🕵️‍♂️
+Built for hunters, by hunter. 🕵️‍♂️
 
 </div>
